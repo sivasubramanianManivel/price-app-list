@@ -431,14 +431,14 @@ const PriceList = ({ userRole }) => {
                             "-"
                           ) : (
                             <span
-      style={{
-        textDecoration: "line-through",
-        textDecorationThickness: "2px",   // thicker line
-        textDecorationColor: "#FF0000"        // or "black" for strong line
-      }}
-    >
-      {(p.rate * 4).toFixed(0)}
-    </span>
+                              style={{
+                                textDecoration: "line-through",
+                                textDecorationThickness: "2px",   // thicker line
+                                textDecorationColor: "#FF0000"        // or "black" for strong line
+                              }}
+                            >
+                              {(p.rate * 4).toFixed(0)}
+                            </span>
                           )}
                         </TableCell>
 
@@ -448,26 +448,26 @@ const PriceList = ({ userRole }) => {
 
                         <TableCell>
                           <Tooltip title="Please enter quantity">
-                           <TextField
-  type="number"
-  size="small"
-  value={quantities[p.id] || ""}
-  onChange={(e) => handleQuantityChange(p.id, e.target.value)}
-  inputProps={{
-    min: 0,
-    style: { textAlign: "center", padding: "4px 0" }
-  }}
-  sx={{
-    width: { xs: 50, sm: 70 },
-    "& input[type=number]::-webkit-outer-spin-button, & input[type=number]::-webkit-inner-spin-button": {
-      WebkitAppearance: "none",
-      margin: 0
-    },
-    "& input[type=number]": {
-      MozAppearance: "textfield"
-    }
-  }}
-/>
+                            <TextField
+                              type="number"
+                              size="small"
+                              value={quantities[p.id] || ""}
+                              onChange={(e) => handleQuantityChange(p.id, e.target.value)}
+                              inputProps={{
+                                min: 0,
+                                style: { textAlign: "center", padding: "4px 0" }
+                              }}
+                              sx={{
+                                width: { xs: 50, sm: 70 },
+                                "& input[type=number]::-webkit-outer-spin-button, & input[type=number]::-webkit-inner-spin-button": {
+                                  WebkitAppearance: "none",
+                                  margin: 0
+                                },
+                                "& input[type=number]": {
+                                  MozAppearance: "textfield"
+                                }
+                              }}
+                            />
 
                           </Tooltip>
                         </TableCell>
@@ -540,97 +540,119 @@ const PriceList = ({ userRole }) => {
       </Box>
 
       {/* Order Summary Modal */}
-      <Dialog open={openOrderModal} onClose={() => setOpenOrderModal(false)} maxWidth="md" fullWidth>
-        <DialogTitle>Confirm Your Order</DialogTitle>
-        <DialogContent>
-          <Typography variant="h6" gutterBottom>
-            Order Summary
-          </Typography>
+     <Dialog
+  open={openOrderModal}
+  onClose={() => setOpenOrderModal(false)}
+  maxWidth="md"
+  fullWidth
+>
+  <DialogTitle>Confirm Your Order</DialogTitle>
+  <DialogContent>
+    <Typography variant="h6" gutterBottom>
+      Order Summary
+    </Typography>
 
-          <TableContainer component={Paper} sx={{ maxHeight: 200, overflowY: 'auto' }}>
-            <Table size="small">
-              <TableHead>
-                <TableRow>
-                  <TableCell>Product</TableCell>
-                  <TableCell align="right">Qty</TableCell>
-                  <TableCell align="right">Price (₹)</TableCell>
-                  <TableCell align="right">Total (₹)</TableCell>
-                </TableRow>
-              </TableHead>
-              <TableBody>
-                {getCartProducts().map((product) => (
-                  <TableRow key={product.productId}>
-                    <TableCell>{product.name}</TableCell>
-                    <TableCell align="right">{product.quantity}</TableCell>
-                    <TableCell align="right">{product.rate.toFixed(2)}</TableCell>
-                    <TableCell align="right">{product.total.toFixed(2)}</TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </TableContainer>
+    <TableContainer component={Paper} sx={{ maxHeight: 200, overflowY: "auto" }}>
+      <Table size="small">
+        <TableHead>
+          <TableRow>
+            <TableCell>Product</TableCell>
+            <TableCell align="right">Qty</TableCell>
+            <TableCell align="right">Price (₹)</TableCell>
+            <TableCell align="right">Total (₹)</TableCell>
+          </TableRow>
+        </TableHead>
+        <TableBody>
+          {getCartProducts().map((product) => (
+            <TableRow key={product.productId}>
+              <TableCell>{product.name}</TableCell>
+              <TableCell align="right">{product.quantity}</TableCell>
+              <TableCell align="right">{product.rate.toFixed(2)}</TableCell>
+              <TableCell align="right">{product.total.toFixed(2)}</TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    </TableContainer>
 
-          <Typography variant="h6" align="right" sx={{ mt: 2 }}>
-            Total: ₹{calculateTotal().toFixed(2)}
-          </Typography>
+    <Typography variant="h6" align="right" sx={{ mt: 2 }}>
+      Total: ₹{calculateTotal().toFixed(2)}
+    </Typography>
 
-          <Divider sx={{ my: 2 }} />
+    <Divider sx={{ my: 2 }} />
 
-          <Typography variant="h6" gutterBottom>
-            Customer Details
-          </Typography>
+    <Typography variant="h6" gutterBottom>
+      Customer Details
+    </Typography>
 
-          <Stack spacing={2} sx={{ mt: 1 }}>
-            <TextField
-              label="Full Name *"
-              value={userDetails.name}
-              onChange={(e) => handleUserDetailChange('name', e.target.value)}
-              fullWidth
-            />
-            <TextField
-              label="Phone Number *"
-              value={userDetails.phone}
-              onChange={(e) => handleUserDetailChange('phone', e.target.value)}
-              fullWidth
-            />
-            <FormControl fullWidth>
-              <InputLabel>District *</InputLabel>
-              <Select
-                value={userDetails.district}
-                label="District *"
-                onChange={(e) => handleUserDetailChange('district', e.target.value)}
-              >
-                {tamilNaduDistricts.map((district) => (
-                  <MenuItem key={district} value={district}>
-                    {district}
-                  </MenuItem>
-                ))}
-              </Select>
-            </FormControl>
-            <TextField
-              label="Address"
-              value={userDetails.address}
-              onChange={(e) => handleUserDetailChange('address', e.target.value)}
-              multiline
-              rows={2}
-              fullWidth
-            />
-          </Stack>
-        </DialogContent>
-        <DialogActions>
-          <Button onClick={() => setOpenOrderModal(false)} color="secondary">
-            Cancel
-          </Button>
-          <Button
-            onClick={confirmOrder}
-            color="primary"
-            variant="contained"
-            startIcon={<span>📱</span>}
-          >
-            Confirm & Send via WhatsApp
-          </Button>
-        </DialogActions>
-      </Dialog>
+    <Stack spacing={2} sx={{ mt: 1 }}>
+      <TextField
+        label="Full Name *"
+        value={userDetails.name}
+        onChange={(e) => handleUserDetailChange("name", e.target.value)}
+        fullWidth
+      />
+      <TextField
+        label="Phone Number *"
+        value={userDetails.phone}
+        onChange={(e) => handleUserDetailChange("phone", e.target.value)}
+        fullWidth
+      />
+      <FormControl fullWidth>
+        <InputLabel>District *</InputLabel>
+        <Select
+          value={userDetails.district}
+          label="District *"
+          onChange={(e) => handleUserDetailChange("district", e.target.value)}
+        >
+          {tamilNaduDistricts.map((district) => (
+            <MenuItem key={district} value={district}>
+              {district}
+            </MenuItem>
+          ))}
+        </Select>
+      </FormControl>
+      <TextField
+        label="Address"
+        value={userDetails.address}
+        onChange={(e) => handleUserDetailChange("address", e.target.value)}
+        multiline
+        rows={2}
+        fullWidth
+      />
+    </Stack>
+  </DialogContent>
+  <DialogActions>
+    <Button onClick={() => setOpenOrderModal(false)} color="secondary">
+      Cancel
+    </Button>
+   <Button
+  variant="contained"
+  startIcon={<span>📱</span>}
+  onClick={() => {
+    if (calculateTotal() >= 3000) {
+      confirmOrder();
+    } else {
+      setSnackMsg("Please select items worth ₹3000 or above to place the order.");
+      setSnackOpen(true);
+    }
+  }}
+  sx={{
+    backgroundColor: calculateTotal() >= 3000 ? "primary.main" : "grey.400",
+    color: "white",
+    "&:hover": {
+      backgroundColor: calculateTotal() >= 3000 ? "primary.dark" : "grey.500",
+    },
+  }}
+>
+  Confirm & Send via WhatsApp
+</Button>
+
+  </DialogActions>
+</Dialog>
+
+
+
 
       <Snackbar
         open={snackOpen}
